@@ -77,6 +77,8 @@
 // v6.68 (2026-11-13): user order — Tropical matching (Astro-Seek-style presentation), TABLE ONLY (his ruling 2026-11-13 08:54: NO bi-wheel — no stacked/side-by-side wheels). NEW: (1) calculateWesternCrossAspects — full cross-chart aspect table (10 planets + Lagna, all hits, orb order, orbScale 0.8) as a SEPARATE function — calculateWesternSynastry (score/verdict/pairRows/aspectHits) is byte-identical, so the score cannot move; (2) calculateHouseOverlays + composed overlays both directions (westernHouseOf); (3) composite presentation — aspects table (composed) + full 11-point planet-sign table (fmtWestDeg), NO composite houses (v6.16); (4) shared WesternCompatDetail component (Matching Tropical first, reused in Relate Tropical). Interpretations composed from the app's own tables (WESTERN_PLANET_THEME x WESTERN_HOUSE_DOMAIN x aspect-kind effect, v6.55 pattern) — no Astro-Seek text/images/layout copied. Matching data: boyCusps/girlCusps named consts (behavior-neutral); Relate calc() returns jd for cusps (behavior-neutral) + one-word note clarification ("Vedic အခန်းကဏ္ဍ" — the old "အိမ် အခြေခံ" phrase collided with the new overlay tables). Nothing else changed.
 // v6.69 (2026-11-13): user order — Tropical text rewrite: simpler, direct, striking writing (his 2026-11-13 feedback: the composed lines read too textbook-like / ဖတ်စာလိုလို, meaning circles without landing). Scope = ALL Tropical composed texts, Vedic untouched: (1) matching compose fns (cross/overlay/composite) — placement first with names, area named ONCE in the placement sentence, effects flow from the placement ("ဒီရပ်တည်မှုကြောင့်ပဲ …"), short theme labels (WESTERN_PLANET_THEME shortened in place — same meanings, fewer words) + short kind verbs (flow/tension/merge), no "…တဲ့ ပုံစံ …တယ်" tail, no triple-တတ် hedging; (2) monthly forecast (general Sun/planets/Jupiter-Saturn, personal aspect lines, Jupiter/Saturn transits, lunations) — same rules, no names (single-person); (3) natal sign/house lines, composite summary lines, partner-profile lines, vocational MC lines, Solar Return / Progressed lines — same rules. NOT touched: WESTERN_ASPECT_TEXT generic kind sentences (different template, already short), fast-planet transit-house lines (already placement-only), hand-written traits/fields, all Vedic text. Names wiring verified end-to-end (Matching boy.name/girl.name + Relate personA.name/personB.name, fallback ပထမလူ/ဒုတိယလူ kept). Also fixed a missing "။" in the cross/monthly-aspect templates when the B-house is unknown (areaPart empty). Scores/gates/verdicts/computation unchanged (synastry 61, cross 29, anchors 67/58/73).
 // v6.70 (2026-11-13): user order — Tropical writing-FLOW rewrite: keep OUR precision, adopt the books' reader-touching flow (his 2026-11-13 ruling: ours is more precise, keep ours; change the flow to one that touches the reader like theirs). Style refs (inspiration only, NO book text copied): Annabel Gat primary (striking specific human observation first, small twist/contrast, concrete detail, short landing sentences); Linda Goodman secondary (concrete human scene first, then the potential growing from it; hardship named plainly, strength drawn from it); M.J. Abadie = negative example (textbook voice — do NOT drift back). Change: every composed Tropical line now opens with the human moment (themes meeting / what it feels like), then the placement as the reason, then effects flow from the placement ("ဒီရပ်တည်မှုကြောင့်ပဲ …"). All facts kept (names, planets, aspect+orb, house+area once, themes, effect kind); no invented specifics about the couple beyond computed data. Same scope as v6.69 (all Tropical composed texts; Vedic untouched). Scores/gates/verdicts/computation unchanged (synastry 61, cross 29, anchors 67/58/73).
+// v6.73 (2026-11-26): user order — (1) Lakshmi 3/2/0: BPHS full form +3 score points, Phala-only form +2, neither 0 (direct points after the formula, whole points only; Lakshmi leaves the dhana count). (2) Comprehensive possession catalogue in assetProfile (the named types were examples only): land via strong 4th lord, studio/work building, digital assets, cash (looser savings), collectibles (broadened), IP assets, rental/commercial property, farm land, family property, business equity, overseas money, multiple properties, luxury goods, books/knowledge — each from classical house/planet significations + modern asset classes, whole-chart survey. Display only — no score/gate/band input, no text citations (v6.72 ruling). Nothing else changed.
+// v6.72 (2026-11-26): user order — Path A, combination-based Nishka tiers: the tier comes from the TEXTS' combinations (BPHS Ch.22 Labh Bhava: v.5 11th lord + benefic in K/T -> 500N at 40; v.8 1st<->11th exchange -> 1000N at 33; v.4 11th lord in 3rd + benefic in 11th -> 2000N at 36; v.6 Jupiter in 11th + Moon in 2nd + Venus in 9th -> 6000N); the highest present combination floors the tier, never lowers it; the score tier is the fallback when none is present. The dollar amount comes from the existing zone table; the score stays visible at the BOTTOM of the wealth card as supporting evidence (potential indicator, not the tier decider); the Ch.22 age is shown as timing. (1) Lakshmi gate machinery REMOVED (lakshmiForms + _dhanaStrict + AND/OR confirmation): Lakshmi stays a normal yoga (BPHS-true definition inlined in checkAllYogas), strict score = regular score. (2) Dhana cap REMOVED (user ruling): every yoga counts (dhana x3 uncapped in both formulas); score still clamped 1-100. (3) v6.71 text-cited possessions block REMOVED; the plain assetProfile is extended with the whole-chart reading (inheritance 8th, partner's property 7th, foreign property 12th, broader vehicles, big house via Jupiter, old property via Saturn, land via Mars, savings via Jupiter + 2nd). (4) Gate lever KEPT (v6.71): top bands (idx>=4) need the double hurdle (score>=76 AND gatePct>=50); lower bands (idx<=3) need only score>=76; a 6000N anchor opens the tycoon rung (idx 0) as the floor when the gate did not open a band. fScore ramp and v6.28 downgrade untouched. Nothing else changed.
 // v6.66 (2026-11-12): user order — matching module (Kuja/Manglik dosha + Vedic synastry + dasha-overlap), measured in matching-measure.js (design 2026-11-12). NEW calculateMatchingModule: (1) Kuja — Phaladeepika Ch.4 set 1/2/4/7/8/12, Lagna reference ONLY; Moon/Venus shown only as traces/shadows (အရိပ်, "သတိထားသင့်" wording); both-Manglik cancel only (no BPHS benefic-cancel); card shown ONLY when a dosha is found, otherwise nothing. (2) Vedic synastry — 8-pair weighted table /100 (app-own sign-relation scorer, labelled; mode-neutral labels), cross-chart aspects 7x7 (conjunctions deduped, directional; Rahu/Ketu excluded), same-lord notes, ONE 7th-overlay line. (3) Dasha-overlap — merged-boundary timeline [now, +10y], per-person graded score v5 (base 40; maha good +25, antar good +15, placed in [1,5,9,10,11] +10, hard-lord penalties, benefic antar +5; Rahu/Ketu via dispositor; mixed lord neutral), good >=60 / hard <=30; good houses business [2,5,7,9,10,11] / marriage [2,5,7,9,11] with a mode toggle (default marriage); BOTH futureWindow + overlap timeline kept; both-hard wording is his approved line. Q5 = v5 (trikona 5/9) per his build order without an explicit Q5 answer — flagged for his correction. Renders as three cards in the Matching tab (Vedic side) below the Ashtakoota total, above Deep Synastry Metrics. Ashtakoota /36, dashaRelPct, futureWindow, KP, Right Person and all scores untouched. Nothing else changed.
 // v6.65 (2026-11-12): user order — role / အလုပ်အကိုင် module (Career potential), measured in v5 (PASS 25/25; v4 FAIL (1) Businessman prevalence fixed by his ruling: drop Businessman, replace with ကိုယ်ပိုင်လုပ်ငန်းရှင် Own-Business Owner, a COMMON role with a breadth gate — score>=4 with >=2 layers, no +2 requirement). NEW calculateRolePotential: 25 roles (StateInfluence/Minister/ArmyChief/Tycoon/Founder + 20 ordinary incl. OwnBiz), each scored from D1 structure + yoga + Phala Ch.5 navamsa profession + D10 support (one-fourth voice) + dasha activation, with agreement check (AmK / income sources / navamsa lord) and required elements; high-office roles need a +2 DIRECT text-named rule + support (honour card or exceptional band) and 3 capped layers incl. yoga. StateInfluence label is his exact wording "နိုင်ငံတော်အဆင့် ဩဇာလွှမ်းမိုးမှု ရရှိနိုင်သော". NO negative verdicts — only roles that fire are shown, FULL first then TRACE (partial support). Cross-event flags on shown high-office roles (Dushkriti / govt trouble / low public support / hard-season legal-fall-reputation). Tycoon sub-types (Elite/Crony/Tycoon) are interpretation. Renders as a new "Career (ဖြစ်နိုင်ခြေ)" section in Life Overview, just above income sources. Mahapurusha fold-in NOT included (separate pending decision — honour triad untouched). Scores, wealth, marriage, children, rectification and every other rule unchanged. Nothing else changed.
 // v6.64 (2026-11-11): user order — varga fold-in, starting with D10 (Dasamsa) for the honour card (user delegated the starting chart: "whichever chart you like"). Design: no standalone "according to D-X" readings — D10 evidence folds into the existing D1 honour line. BPHS Ch.7 vv.1-8 ("power (and position) from Dashamsa"); Phaladeepika Ch.3 v.3 (a varga's effect is one-fourth of Rasi for D10), so D10 is a supporting voice only: it never creates a card and is never named in the text. Support = >=2 of 3 (D1 10th lord dignified in D10; 10th lord in a D10 kendra/trikona from the D10 lagna; Sun dignified or in a D10 kendra) -> the tier wording gains " (ခိုင်မာတဲ့ အရိပ်)". Full contradiction (0 of 3) -> tier drops one level (lowest tier keeps the tier + " (အဟန့် ရှိနိုင်တယ်)"). Neutral (1 of 3) -> no change. D1 honour card absent -> D10 adds nothing. Measurement on the 12-case study set (honour dimension) decides whether it ships; see v664 report. Nothing else changed.
@@ -6597,6 +6599,73 @@ function charaKarakas(p) {
     AmK: order[1],
     DK: order[6]
   };
+} // v6.72: Ch.22 (Labh Bhava) Nishka anchors — the texts attach the Nishka amount to a SPECIFIC combination, not to a score: v.5 11th lord + benefic in kendra/trikona -> 500N (40th year); v.8 1st<->11th lord exchange -> 1000N (33rd year); v.4 11th lord in 3rd + benefic in 11th -> 2000N (36th year); v.6 Jupiter in 11th + Moon in 2nd + Venus in 9th -> 6000N (no year given). The highest present combination floors the tier (it never lowers it); when none is present the score tier applies. Pure function.
+function ch22NishkaAnchor(p) {
+  if (!p || typeof p.Lagna !== 'number') return null;
+  const _H = n => _planetHouse(p, n);
+  const _L = hh => _lordOfHouse(p, hh);
+  const _L11 = _L(11),
+    _L1 = _L(1);
+  const _benIn = h => ['Jupiter', 'Venus', 'Mercury', 'Moon'].some(n => _H(n) === h);
+  const _sameSign = (a, b) => calculateVarga(p[a], 1) === calculateVarga(p[b], 1);
+  const _v6 = _H('Jupiter') === 11 && _H('Moon') === 2 && _H('Venus') === 9;
+  const _v4 = _H(_L11) === 3 && _benIn(11);
+  const _v8 = _H(_L1) === 11 && _H(_L11) === 1;
+  const _v5 = [1, 4, 5, 7, 9, 10].includes(_H(_L11)) && ['Jupiter', 'Venus', 'Mercury', 'Moon'].filter(b => b !== _L11).some(b => _sameSign(_L11, b));
+  if (_v6) return {
+    key: '6000',
+    age: null,
+    band: 4
+  };
+  if (_v4) return {
+    key: '2000',
+    age: 36,
+    band: 4
+  };
+  if (_v8) return {
+    key: '1000',
+    age: 33,
+    band: 3
+  };
+  if (_v5) return {
+    key: '500',
+    age: 40,
+    band: 2
+  };
+  return null;
+}
+
+// v6.73: Lakshmi form (single definition — used by checkAllYogas for the list entry and by generateLifeOverview for the 3/2/0 direct points). BPHS Ch.36 vv.27-28: 9th lord in kendra in own/moolatrikona/exaltation + lagna lord strong (S>=65). Phaladeepika Ch.7 v.21: Venus AND 9th lord both own/exalt in kendra/trikona. Returns 'bphs' | 'phala' | 'none'.
+function lakshmiForm(p) {
+  try {
+    const _l9 = _lordOfHouse(p, 9),
+      _l1 = _lordOfHouse(p, 1);
+    const _oe = n => {
+      const d = getPlanetaryDignity(n, calculateVarga(p[n], 1)).label || '';
+      return d.includes('ဥစ္စ') || d.includes('သယံ');
+    };
+    const _moola = {
+      Sun: [4, 0, 20],
+      Moon: [1, 3, 30],
+      Mars: [0, 0, 12],
+      Mercury: [5, 15, 20],
+      Jupiter: [8, 0, 10],
+      Venus: [6, 0, 15],
+      Saturn: [10, 0, 20]
+    };
+    const _oem = n => {
+      if (_oe(n)) return true;
+      const mo = _moola[n];
+      if (!mo) return false;
+      const dg = (p[n] % 30 + 30) % 30;
+      return calculateVarga(p[n], 1) === mo[0] && dg >= mo[1] && dg <= mo[2];
+    };
+    if ([1, 4, 7, 10].includes(_planetHouse(p, _l9)) && _oem(_l9) && _planetStrength(p, _l1) >= 65) return 'bphs';
+    if (_oe('Venus') && _oe(_l9) && [1, 4, 5, 7, 9, 10].includes(_planetHouse(p, 'Venus')) && [1, 4, 5, 7, 9, 10].includes(_planetHouse(p, _l9))) return 'phala';
+    return 'none';
+  } catch (e) {
+    return 'none';
+  }
 }
 function checkAllYogas(p) {
   const y = [],
@@ -6674,8 +6743,18 @@ function checkAllYogas(p) {
   [[2, 5], [2, 9], [2, 11], [5, 9], [5, 11], [9, 11], [1, 2], [1, 5], [1, 9], [1, 11]].forEach(pr => {
     if (lordLink(pr[0], pr[1])) add('Dhana Yoga (' + pr[0] + '\u2013' + pr[1] + ')', pr[0] + ' တန့် အရှင် ' + (PLANET_MY[L(pr[0])] || L(pr[0])) + ' နှင့် ' + pr[1] + ' တန့် အရှင် ' + (PLANET_MY[L(pr[1])] || L(pr[1])) + ' ဆက်နွယ် (တွဲရပ်/အမြင်/လဲလှယ်)', 'ဝင်ငွေ နဲ့ ပိုင်ဆိုင်မှု တိုးတက် စေ နိုင် တဲ့ ဓန ယောဂ ပါ — သက်ဆိုင် ရာ ဒဿာ မှာ အကျိုး ထင် ပါ တယ်။', 4, [L(pr[0]), L(pr[1])]);
   });
-  // --- Lakshmi Yoga: 9th lord in own/exaltation sign in kendra/trikona ---
-  if ((_ownSignsOf(L(9)).includes(s(L(9))) || EXALT[L(9)] === s(L(9))) && [1, 4, 5, 7, 9, 10].includes(h(L(9)))) add('Lakshmi Yoga', '9 တန့် အရှင် မိမိ/ဥစ္စ ရာသီ ၌ ကိန်း/တြိကုဏ် မှာ ရပ်', 'စည်းစိမ် နဲ့ ကံ ကောင်း မှု ကို အားပေး တဲ့ ယောဂ ပါ။', 4, [L(9)]);
+  // --- Lakshmi Yoga (v6.73: 3/2/0 — BPHS form lists via add() base 4 as in v6.72; Phala-only form is a direct push pinned at strength 3 because add() derives strength from planet strengths and cannot pin it; neither = absent. Score contribution is direct points in generateLifeOverview, NOT the dhana count). ---
+  {
+    const _lf = lakshmiForm(p);
+    if (_lf === 'bphs') add('Lakshmi Yoga', '9 တန့် အရှင် မိမိ/မူလ/ဥစ္စ ရာသီ ၌ ကိန်း မှာ ရပ် + လဂ် အရှင် အား ကောင်း (BPHS Ch.36 vv.27-28)', 'စည်းစိမ် နဲ့ ကံ ကောင်း မှု ကို အားပေး တဲ့ ယောဂ ပါ။', 4, [L(9)]);else if (_lf === 'phala') y.push({
+      name: 'Lakshmi Yoga',
+      cause: 'သောက္ရာ နှင့့် ၉ တန့့် အရှင် မိမိ/ဥစ္စ ရာသီ ကိန်း/တ္ရငကောဏ မှာ ရပ္ နေ (Phaladeepika Ch.7 v.21)',
+      result: 'စည်းစိမ် နဲ့ ကံ ကောင်း မှု ကို အားပေး တဲ့ ယောဂ ပါ။',
+      stars: '★★★☆☆',
+      strength: 3,
+      planets: [L(9)]
+    });
+  }
   // --- Saraswati Yoga: Jupiter/Venus/Mercury in kendra/trikona/2nd + Jupiter strongish ---
   if (['Jupiter', 'Venus', 'Mercury'].every(n => [1, 2, 4, 5, 7, 9, 10].includes(h(n))) && strongish('Jupiter')) add('Saraswati Yoga', 'ကြာသပတေး/သောကြာ/ဗုဒ္ဓဟူး သုံး လုံး ကိန်း/တြိကုဏ်/ဓန အိမ် မှာ + ကြာသပတေး အခြေအနေ ကောင်း', 'ပညာ, အနုပညာ နဲ့ ဖန်တီး မှု ဉာဏ် ကို အားပေး တဲ့ ယောဂ ပါ။', 4, ['Jupiter', 'Venus', 'Mercury']);
   // --- Amala Yoga: natural benefic in the 10th from Lagna or from Moon ---
@@ -7054,7 +7133,7 @@ function mindProfileRows(p) {
   } catch (e) {}
   return lines;
 }
-function wealthPatternAnalysis(p, yogas, dashaTree, wealthScore) {
+function wealthPatternAnalysis(p, yogas, dashaTree, wealthScore, ch22Key) {
   const H = n => _planetHouse(p, n),
     L = h => _lordOfHouse(p, h),
     S = n => _planetStrength(p, n);
@@ -7177,13 +7256,41 @@ function wealthPatternAnalysis(p, yogas, dashaTree, wealthScore) {
   if ((H(L(5)) === 11 || H(L(11)) === 5) && (S('Mercury') >= 50 || S('Jupiter') >= 50)) assets.push('ရှယ်ယာ ရင်းနှီး မြှုပ်နှံ မှု က အကျိုး ပေး နိုင် တယ်။');
   // v6.61: speculation loss (Phaladeepika v.30, verified verbatim) — 12th lord in 5th -> 'loss in speculation'; 5th lord in 12th -> loss of 5th significations incl. speculation. The gains side already exists ('windfall' source + 'finance' + shares), so only the loss caution is added.
   if (H(L(12)) === 5 || H(L(5)) === 12) assets.push('ထီ/ကံစမ်း (speculation) မှာ ဆုံးရှုံးတတ်တဲ့ အရိပ် ရှိ တယ် — ၁၂ တန့် အရှင် ၅ တန့်မှာ / ၅ တန့် အရှင် ၁၂ တန့်မှာ ရှိနေလို့ ကံစမ်းတာ လျော့တာ ကောင်းတယ်။');
-  if (S('Venus') >= 65 && (inH('Venus', [2, 5]) || H(L(5)) === 2 || aspH('Venus', 5))) assets.push('ပန်းချီ / အနုပညာ ပစ္စည်း Collection လက် ထဲ စုဆောင်း ထား နိုင် တယ်။');
+  if (S('Venus') >= 65 && (inH('Venus', [2, 5]) || H(L(5)) === 2 || aspH('Venus', 5) || S(L(5)) >= 60)) assets.push('ပန်းချီ / အနုပညာ ပစ္စည်း Collection လက် ထဲ စုဆောင်း ထား နိုင် တယ်။');
   // v6.60: property types (teacher's table) — supplementary asset lines, 4th-house based.
   const _on4 = n => inH(n, [4]) || aspH(n, 4);
   if (_on4('Mars') && S('Mars') >= 50) assets.push('အဆောက်အအုံ / Building အမျိုးအစား ပစ္စည်း (အင်္ဂါ ၄ တန့် ဘက် အားရှိ) ပိုင် နိုင် တဲ့ အရိပ် ရှိ တယ်။');
   if (_on4('Mars') && _on4('Saturn')) assets.push('စက်ရုံ / ဆေးရုံ အမျိုးအစား ပစ္စည်း (အင်္ဂါ + စနေ ၄ တန့် ဘက်) ပိုင် နိုင် တဲ့ အရိပ် ရှိ တယ်။');
   if (_on4('Mercury') && S('Mercury') >= 50) assets.push('ဆိုင်ခန်း / Shophouse အမျိုးအစား ပစ္စည်း (ဗုဒ္ဓဟူး ၄ တန့် ဘက် အားရှိ) ပိုင် နိုင် တဲ့ အရိပ် ရှိ တယ်။');
   if (_on4('Mars') && _on4('Mercury')) assets.push('Complex အမျိုးအစား ပစ္စည်း (အင်္ဂါ + ဗုဒ္ဓဟူး ၄ တန့် ဘက်) ပိုင် နိုင် တဲ့ အရိပ် ရှိ တယ်။');
+  // v6.72: whole-chart possession types (plain reading, no citations) — the 4th-house look extended: inheritance (8th), partner's property (7th), foreign property (12th), vehicles broadened beyond Venus, big house (Jupiter), old property (Saturn), land (Mars), savings (Jupiter + 2nd).
+  if (lordIn(8, [2, 11, 4]) || H(L(8)) === 4) assets.push('အမွေ ကနေ အိမ် / မြေ ရနိုင် တဲ့ ပုံစံ ရှိ တယ် (၈ တန့် ဘက် ဓန အိမ် နဲ့ ဆက် နေ တယ်)။');
+  if (lordIn(7, [2, 11, 4])) assets.push('အိမ်ထောင် ဖက် ကြောင့် အိမ် / ပစ္စည်း ရနိုင် တဲ့ ပုံစံ ရှိ တယ် (၇ တန့် အရှင် ဓန အိမ် မှာ ရှိနေ တယ်)။');
+  if (lordIn(12, [4]) || inH('Venus', [12]) && S('Venus') >= 65) assets.push('ပြည်ပ မှာ ပစ္စည်း ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (၁၂ တန့် ဘက် ၄ တန့် နဲ့ ဆက် နေ တယ်)။');
+  if (inH('Jupiter', [4]) && S('Jupiter') >= 65) assets.push('အိမ် ကျယ်ကျယ် / အကြီး ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (ကြာသပတေး ၄ တန့် မှာ အား ကောင်း တယ်)။');
+  if (inH('Saturn', [4])) assets.push('အိမ်ဟောင်း / မြေဟောင်း ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (စနေ ၄ တန့် မှာ ရှိနေ တယ်)။');
+  // vehicles: the Venus lines above cover the strong-Venus case; the 4th lord and Mars cover the rest.
+  const _vehDone = assets.some(a => a.indexOf('ကား') >= 0);
+  if (!_vehDone && s4 >= 65) assets.push('ယာဉ် ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (၄ တန့် အရှင် အား ကောင်း လို့ ယာဉ် ဘက် အထောက် ရှိ တယ်)။');else if (!_vehDone && inH('Mars', [4])) assets.push('ယာဉ် ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (အင်္ဂါ ၄ တန့် မှာ ရှိနေ တယ်)။');
+  // land via Mars (the land karaka) when the earlier land line did not fire
+  const _landDone = assets.some(a => a.indexOf('မြေ / ခြံ') >= 0);
+  if (!_landDone && inH('Mars', [4])) assets.push('မြေ ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (အင်္ဂါ ၄ တန့် မှာ ရှိနေ တယ်)။');
+  // savings: strong 2nd lord with Jupiter in/aspecting the 2nd
+  if (S(L(2)) >= 65 && (inH('Jupiter', [2]) || aspH('Jupiter', 2))) assets.push('စုငွေ ခိုင်မာ နိုင် တဲ့ ပုံစံ ရှိ တယ် (၂ တန့် အရှင် အား ကောင်း + ကြာသပတေး ၂ တန့် ဘက် အထောက် ရှိ တယ်)။');
+  // v6.73: comprehensive possession catalogue (user order 2026-11-26 — the named types were examples only; the full catalogue is derived from classical house significations (2nd money/savings/gold, 4th house/land/vehicles, 5th art/creativity, 7th partner, 8th inheritance, 10th workplace, 11th gains, 12th foreign) + planetary significations (Sun gold, Moon agriculture, Mars land, Mercury trade/IP, Jupiter big house, Venus luxury/art, Saturn old property/structures, Rahu foreign/tech/digital, Ketu research) + modern asset classes. Whole-chart survey: every type below checks 2+ houses/planets. Display only — no score/gate/band input, no text citations.
+  if (!assets.some(a => a.indexOf('မြေ / ခြံ') >= 0 || a.indexOf('မြေ ပိုင် နိုင် တဲ့ ပုံစံ') >= 0) && s4 >= 65) assets.push('မြေ ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (၄ တန့် အရှင် အား ကောင်း လို့ မြေ ဘက် အထောက် ရှိ တယ်)။');
+  if (lordIn(10, [4]) || lordIn(4, [10]) || inH('Saturn', [10]) || H(L(10)) === H(L(4)) || (aspH(L(10), 4) || aspH(L(4), 10)) && S(L(10)) >= 65 && S(L(4)) >= 65) assets.push('အလုပ်နဲ့ ဆိုင် တဲ့ အဆောက်အဦး / စတူဒီယို ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (၁၀ တန့် အလုပ် ဘက် နဲ့ ၄ တန့် အဆောက်အဦး ဘက် ဆက် နေ တယ်)။');
+  if (inH('Rahu', [2, 5, 9, 11]) || inH('Mercury', [2, 5, 9, 11]) && S('Mercury') >= 65) assets.push('ဒီဂျစ်တယ် ပိုင်ဆိုင်မှု (အွန်လိုင်း အကောင့် / Crypto အပါအဝင်) ရှိ နိုင် တဲ့ ပုံစံ ရှိ တယ် (ရာဟု / ဗုဒ္ဓဟူး ဓန အိမ် ဘက် မှာ ရှိနေ တယ်)။');
+  if (!assets.some(a => a.indexOf('စုငွေ') >= 0) && S(L(2)) >= 50 && ([1, 4, 7, 10].includes(H(L(2))) || inH('Jupiter', [2]) || aspH('Jupiter', 2))) assets.push('ငွေသား / ငွေ ကိုင်ထား နိုင် တဲ့ ပုံစံ ရှိ တယ် (၂ တန့် အရှင် အား ရှိ လို့ ငွေ စုမိ တတ် တယ်)။');
+  if ((L(5) === 'Mercury' || inH('Mercury', [3, 5, 9, 10])) && S('Mercury') >= 60) assets.push('ဉာဏ ပစ္စည်း (စာပေ / IP / မူပိုင်) ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (ဗုဒ္ဓဟူး ၅ တန့် ဘက် နဲ့ ဆက် နေ တယ်)။');
+  if (lordIn(11, [4]) || inH('Saturn', [4]) && lordIn(11, [2, 10, 11])) assets.push('ငှားစား / စီးပွား သုံး အိမ်ခြံမြေ ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (၁၁ တန့် လာဘ် ဘက် ၄ တန့် နဲ့ ဆက် နေ တယ်)။');
+  if (inH('Moon', [4]) || L(4) === 'Saturn' && s4 >= 60 || inH('Mars', [4]) && inH('Moon', [4])) assets.push('လယ်ယာ / စိုက်ခင်း မြေ ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (တနင်္လာ / စနေ ၄ တန့် ဘက် ရှိနေ တယ်)။');
+  if (lordIn(4, [9]) || lordIn(9, [4])) assets.push('မိသားစု / အဖေ ဘက် က ပစ္စည်း (အိမ် / မြေ) ရနိုင် တဲ့ ပုံစံ ရှိ တယ် (၄ တန့် နဲ့ ၉ တန့် ဆက် နေ တယ်)။');
+  if (lordIn(7, [2, 11]) && S('Mercury') >= 60) assets.push('လုပ်ငန်း ရှယ်ယာ / မိတ်ဖက် လုပ်ငန်း မှာ ရှယ်ယာ ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (၇ တန့် ဓန အိမ် ဘက် မှာ ရှိနေ တယ်)။');
+  if (lordIn(12, [2, 11])) assets.push('နိုင်ငံခြား မှာ ငွေ / ပိုင်ဆိုင်မှု ရှိ နိုင် တဲ့ ပုံစံ ရှိ တယ် (၁၂ တန့် ဓန အိမ် ဘက် မှာ ရှိနေ တယ်)။');
+  if (s4 >= 65 && lordIn(11, [4])) assets.push('အိမ် / မြေ တစ်ခု ထက် ပို ပိုင် နိုင် တဲ့ ပုံစံ ရှိ တယ် (၄ တန့် အား ကောင်း + ၁၁ တန့် အထောက်)။');
+  if (S('Venus') >= 80 && (inH('Venus', [2, 5, 11]) || lordIn(2, [5, 11]))) assets.push('နာရီ / ဇိမ်ခံ ပစ္စည်း စုဆောင်း ထား နိုင် တယ် (သောကြာ အား အလွန် ကောင်း တယ်)။');
+  if (inH('Mercury', [3, 5, 9]) || inH('Jupiter', [5, 9])) assets.push('စာအုပ် / ပညာ ပစ္စည်း စုဆောင်း ထား နိုင် တဲ့ ပုံစံ ရှိ တယ် (ဗုဒ္ဓဟူး / ကြာသပတေး ပညာ အိမ် ဘက် မှာ ရှိနေ တယ်)။');
   // ---- wealth windows (dasha) ----
   const windows = [];
   const weakWindows = [];
@@ -7284,15 +7391,26 @@ function wealthPatternAnalysis(p, yogas, dashaTree, wealthScore) {
     }
     const fStruct = Math.min(1, _pari * 0.6 + _bHits * 0.2);
     const gatePct = Math.round(26 * fScore + 12 * fStack + 12 * fStrong + 8 * fOwnEx + 8 * fD9 + 8 * fLagna + 6 * fCombust + 12 * fConc + 8 * fStruct);
+    // v6.72: gate lever (v6.71 ruling kept, strict-score machinery removed). Top bands (idx>=4) need the double hurdle (score>=76 AND gatePct>=50); lower bands (idx<=3) need only score>=76. ch22Key ('6000' etc.) is the Ch.22 anchor from generateLifeOverview: a 6000N anchor opens the tycoon rung (idx 0) as the floor when the gate did not open a band; a higher gate-opened idx always wins. The $500M+ double hurdle still governs idx>=4.
+    const BANDS = ['Ultra Wealth — သန်း ၁၀၀ ပတ်လည် အင်အား', 'Ultra Wealth — သန်း ၂၀၀ ပတ်လည် အင်အား', 'Ultra Wealth — သန်း ၅၀၀ ပတ်လည် အင်အား', 'Super Wealth — သန်း ၈၀၀ ပတ်လည် အင်အား', 'Super Wealth — တစ်ဘီလျံ အင်အား', 'Super Wealth — ဘီလျံ ၅၀ ပတ်လည် အင်အား', 'Super Wealth — ဘီလျံ ၁၀၀ ကျော် အင်အား'];
     let band = null,
       gatePctOut = null;
-    if (wealthScore >= 76 && gatePct >= 50) {
-      const BANDS = ['Ultra Wealth — သန်း ၁၀၀ ပတ်လည် အင်အား', 'Ultra Wealth — သန်း ၂၀၀ ပတ်လည် အင်အား', 'Ultra Wealth — သန်း ၅၀၀ ပတ်လည် အင်အား', 'Super Wealth — သန်း ၈၀၀ ပတ်လည် အင်အား', 'Super Wealth — တစ်ဘီလျံ အင်အား', 'Super Wealth — ဘီလျံ ၅၀ ပတ်လည် အင်အား', 'Super Wealth — ဘီလျံ ၁၀၀ ကျော် အင်အား'];
-      const power = gatePct * 0.65 + wealthScore * 0.65;
+    const _bandIdx = (sc, gp) => {
+      const power = gp * 0.65 + sc * 0.65;
       let idx = power >= 112 ? 4 : power >= 102 ? 3 : power >= 92 ? 2 : power >= 82 ? 1 : 0;
-      if (gatePct >= 92 && wealthScore >= 90) idx = 5;
-      if (gatePct >= 97 && wealthScore >= 95) idx = 6;
-      band = BANDS[idx];
+      if (gp >= 92 && sc >= 90) idx = 5;
+      if (gp >= 97 && sc >= 95) idx = 6;
+      return idx;
+    };
+    if (wealthScore >= 76 && gatePct >= 50) {
+      band = BANDS[_bandIdx(wealthScore, gatePct)];
+      gatePctOut = gatePct;
+    } else if (wealthScore >= 76) {
+      band = BANDS[Math.min(_bandIdx(wealthScore, gatePct), 3)];
+      gatePctOut = gatePct;
+    }
+    if (!band && ch22Key === '6000') {
+      band = BANDS[0];
       gatePctOut = gatePct;
     }
     let faded = false;
@@ -10396,9 +10514,12 @@ function generateLifeOverview(birthPlanets, ayanamsa, dashaTree, yogas) {
     lord11 = _lordOfHouse(birthPlanets, 11);
   const wealthH = [2, 5, 9, 11].reduce((n, h) => n + ([2, 5, 9, 11].includes(_planetHouse(birthPlanets, _lordOfHouse(birthPlanets, h))) ? 1 : 0), 0);
   const wealthPlanets = ['Jupiter', 'Venus', 'Mercury', 'Saturn'].reduce((n, k) => n + _planetStrength(birthPlanets, k) / 100, 0);
-  const _ys4 = _yogaStructures((yogas || []).filter(y => (y.strength || 0) >= 4));
-  const _ys3 = _yogaStructures((yogas || []).filter(y => (y.strength || 0) === 3));
+  const _noLak = (yogas || []).filter(y => y.name !== 'Lakshmi Yoga'); // v6.73: Lakshmi leaves the dhana count — its score contribution is direct points (3/2/0) below
+  const _ys4 = _yogaStructures(_noLak.filter(y => (y.strength || 0) >= 4));
+  const _ys3 = _yogaStructures(_noLak.filter(y => (y.strength || 0) === 3));
   const dhanaYogaCount = _ys4.pairs + _ys4.dhanaNamed + 0.5 * (_ys3.pairs + _ys3.dhanaNamed); // v6.30 + wealth fix: strength>=4 full weight, strength 3 half weight — a weak yoga gives weak fruit, not zero fruit (a binary gate zeroed a whole stack of moderate Dhana yogas)
+  const _lakForm = lakshmiForm(birthPlanets);
+  const _lakPts = _lakForm === 'bphs' ? 3 : _lakForm === 'phala' ? 2 : 0; // v6.73 (user ruling 2026-11-26): BPHS full form +3, Phala-only form +2, neither 0 — from the FORM, not the listed strength (add() derives strength; the form is the ruling)
   let savPts = 0,
     aspectPts = 0,
     pariPts = 0,
@@ -10437,9 +10558,15 @@ function generateLifeOverview(birthPlanets, ayanamsa, dashaTree, yogas) {
       if (d9v === d1v || _ownSignsOf(ld).includes(d9v)) d9Pts += 3;
     });
   } catch (e) {}
-  const _scoreV1 = 28 + wealthH * 7 + wealthPlanets * 8 + Math.min(15, dhanaYogaCount * 3); // v6.30 recalibration for the full yoga library (bases 34/25 -> 28/19, yoga x4 -> x3, strength-filtered structures): battery median back on Middle, Dre/Lisa anchors kept
-  const _scoreV2 = 19 + wealthH * 6 + wealthPlanets * 6 + savPts + aspectPts + pariPts + Math.min(12, dhanaYogaCount * 3) + d9Pts;
-  const wealthScore = Math.max(1, Math.min(100, Math.round(Math.max(_scoreV1, _scoreV2))));
+  // v6.72: dhana cap REMOVED (user ruling 2026-11-26) — the texts count every yoga's effect, so every yoga counts in the score (dhana x3 uncapped in both formulas); the score is still clamped 1-100. The v6.30 cap (15/12) made the 6th+ yoga worth zero.
+  const _scoreFrom = dh => {
+    const v1 = 28 + wealthH * 7 + wealthPlanets * 8 + dh * 3;
+    const v2 = 19 + wealthH * 6 + wealthPlanets * 6 + savPts + aspectPts + pariPts + dh * 3 + d9Pts;
+    return Math.max(1, Math.min(100, Math.round(Math.max(v1, v2))));
+  };
+  const _scoreV1 = 28 + wealthH * 7 + wealthPlanets * 8 + dhanaYogaCount * 3; // v6.30 bases (34/25 -> 28/19, yoga x4 -> x3); v6.72 uncapped — every yoga counts per the texts
+  const _scoreV2 = 19 + wealthH * 6 + wealthPlanets * 6 + savPts + aspectPts + pariPts + dhanaYogaCount * 3 + d9Pts;
+  const wealthScore = Math.max(1, Math.min(100, _scoreFrom(dhanaYogaCount) + _lakPts)); // v6.73: Lakshmi direct points (3/2/0) added after the formula
   // v6.28: evidence-checked tier — the score proposes a band; the chart's own support (yoga stack, key-lord strength, own/exalt, D9, Lagna lord, combust cleanliness, concentration, exchange/aspect structure) and afflictions (combust pile-up, dhana lords in dusthana, a collapsed key lord) confirm or trim it. Genuine middle charts keep their band; only score-without-evidence drops.
   let _sup = 0,
     _aff = 0;
@@ -10494,6 +10621,13 @@ function generateLifeOverview(birthPlanets, ayanamsa, dashaTree, yogas) {
     _band = Math.max(0, _band - 1);
     _adjusted = true;
   }
+  // v6.72: Ch.22 combination anchor — the highest present combination floors the tier (it never lowers it); when the anchor band equals the score band it CONFIRMS the tier, so the anchor note shows too. The score tier is the fallback when no combination is present.
+  const _ch22 = ch22NishkaAnchor(birthPlanets);
+  let _anchored = false;
+  if (_ch22 && _ch22.band >= _band) {
+    _band = _ch22.band;
+    _anchored = true;
+  }
   const _TIERS = ['Normal — ဓန ပုံမှန် (ခန့်မှန်း အင်အား တန်း: $0.5M အောက်)', 'Moderate — ဓန အသင့်အတင့် (ခန့်မှန်း အင်အား တန်း: $0.5M–2M)', 'Middle — ဓန အလယ်အလတ် (ခန့်မှန်း အင်အား တန်း: $2M–10M)', 'Strong Wealth — ဓန အင်အား မြင့် (ခန့်မှန်း အင်အား တန်း: $10M–50M)', 'High Wealth — ဓန အင်အား အလွန် မြင့် (ခန့်မှန်း အင်အား တန်း: $50M–100M)'];
   const tier = _TIERS[_band];
   const active = _activeDasha(dashaTree);
@@ -10509,17 +10643,19 @@ function generateLifeOverview(birthPlanets, ayanamsa, dashaTree, yogas) {
   const _pairNames = (yogas || []).filter(yy => /^(Raja|Dhana) Yoga \(/.test(yy.name) && (yy.strength || 0) >= 4).slice(0, 2).map(yy => yy.name);
   if ((yogas || []).some(yy => yy.name === 'Lakshmi Yoga' && (yy.strength || 0) >= 4)) _pairNames.push('Lakshmi Yoga');
   const yogaWeave = _pairNames.length ? ' ဇာတာ ထဲ မှာ ' + _pairNames.join(', ') + ' ဖွဲ့စည်းပုံ တွေ က ဒီ အဆင့် ကို အထောက် ပြု ထား တယ်။' : '';
-  const _wp = wealthPatternAnalysis(birthPlanets, yogas, dashaTree, wealthScore);
+  const _wp = wealthPatternAnalysis(birthPlanets, yogas, dashaTree, wealthScore, _ch22 ? _ch22.key : null);
   const _hsz = hardSeasonAnalysis(birthPlanets, yogas, dashaTree);
   return {
     netWorthTier: tier,
+    wealthScore: wealthScore,
+    ch22Anchor: _ch22,
     incomeSources: _wp.sources,
     assetProfile: _wp.assets,
     wealthWindows: _wp.windows,
     wealthWeakWindows: _wp.weakWindows,
     exceptional: _wp.exceptional,
     hardSeason: _hsz,
-    netWorthDesc: `ဓန Potential Score ${wealthScore}/100။ ${wealthScore >= 62 ? 'ဓနတိုးတက်ရန် အခြေခံ promise ကောင်းသည်၊ သို့သော် အကျိုးပေးသည့်ကာလကို ဒသာ/Transit ဖြင့် ချိန်ရမည်။' : 'အမြဲတမ်းမြင့်မားမည်ဟု မဆိုနိုင်ဘဲ အချိန်ကာလနှင့် စီမံခန့်ခွဲမှုက အဓိကဖြစ်သည်။'}${_adjusted ? ' တန်း ကို ဇာတာ အတွင်း အထောက်/အဖျက် နဲ့ ပြန် ချိန် ထား ပါ တယ်။' : ''}${yogaWeave} လက်ရှိ ${active ? active.lord + ' မဟာဒသာ' : ''} ကို trigger အဖြစ်ထည့်တွက်ထားသည်။`,
+    netWorthDesc: `${wealthScore >= 62 ? 'ဓနတိုးတက်ရန် အခြေခံ promise ကောင်းသည်၊ သို့သော် အကျိုးပေးသည့်ကာလကို ဒသာ/Transit ဖြင့် ချိန်ရမည်။' : 'အမြဲတမ်းမြင့်မားမည်ဟု မဆိုနိုင်ဘဲ အချိန်ကာလနှင့် စီမံခန့်ခွဲမှုက အဓိကဖြစ်သည်။'}${_adjusted ? ' တန်း ကို ဇာတာ အတွင်း အထောက်/အဖျက် နဲ့ ပြန် ချိန် ထား ပါ တယ်။' : ''}${_anchored ? ' ကျမ်းအတိုင်း လာဘ် အထားအသို က ဒီ Nishka အဆင့် ကို အထောက် ပြု ထား တယ်။' : ''}${yogaWeave} လက်ရှိ ${active ? active.lord + ' မဟာဒသာ' : ''} ကို trigger အဖြစ်ထည့်တွက်ထားသည်။`,
     pillars,
     evidence: [_lordSignificatorText(birthPlanets, 2), _lordSignificatorText(birthPlanets, 10), _lordSignificatorText(birthPlanets, 11)]
   };
@@ -18202,7 +18338,9 @@ function MainApp() {
     className: "text-emerald-100 text-[11px] mt-1 leading-relaxed"
   }, lifeOverview.netWorthDesc), lifeOverview.wealthZone && /*#__PURE__*/React.createElement("p", {
     className: "text-emerald-100 text-[11px] mt-1 leading-relaxed"
-  }, "🌍 ", lifeOverview.wealthZone.tierLine), /*#__PURE__*/React.createElement("p", {
+  }, "🌍 ", lifeOverview.wealthZone.tierLine), lifeOverview.wealthScore != null && /*#__PURE__*/React.createElement("p", {
+    className: "text-emerald-100 text-[11px] mt-1 leading-relaxed"
+  }, "📊 ထောက်ပံ့ အမှတ် — ဓန Potential Score ", lifeOverview.wealthScore, "/100 (ဖြစ်တန်စွမ်း အညွှန်း — တန်း ကို ဒီ အမှတ် နဲ့ မဆုံးဖြတ် ပါ)"), /*#__PURE__*/React.createElement("p", {
     className: "text-[9px] text-emerald-200/60 mt-0.5 leading-relaxed"
   }, "ဖော်ပြ ပါ အမောင့် သည် လူ တစ်ယောက် ၏ ဘဝ အတွက် ဖြစ်နိုင် ချေ အရှိ ဆုံး သော ပမာဏ ကို ကျမ်းရင်း နှင့် ယနေ့ ခေတ် ငွေ ကြေး တန်ဖိုး ချိန်ဆ ကာ ဖော်ထုတ် ထား ခြင်း ဖြစ်ပြီး ကာယကံရှင် ၏ အားထုတ်မှု, လက်ခံ မှု, နေထိုင် ရာ နိုင်ငံ ၏ အကျိုး သက်ရောက် မှု များ အပေါ် မူတည် ၍ ပြောင်းလဲ နိုင် ပါ သည်။"), /*#__PURE__*/React.createElement("div", {
     className: "mt-2 grid grid-cols-2 gap-1"
@@ -18378,7 +18516,13 @@ function MainApp() {
   }, "ဓန ပြတင်း — အန္တရ သီးသန့် (တစ်ဆင့်တည်း ကိုက် — အထက် ပြတင်း လောက် မသေချာ ပါ)"), lifeOverview.wealthWeakWindows.map((w, i) => /*#__PURE__*/React.createElement("p", {
     key: i,
     className: "text-[11px] text-slate-500 leading-relaxed"
-  }, w.kind === 'windfall' ? '🍀 ရုတ်တရက် / အစုလိုက် ပြတင်း' : '📈 တက် လမ်း ပြတင်း', " — ", PLANET_MY[w.lord] || w.lord, " အန္တရ (", PLANET_MY[w.mLord] || w.mLord, " မဟာဒဿာ အတွင်း) · ", w.start, " → ", w.end))), /*#__PURE__*/React.createElement("div", {
+  }, w.kind === 'windfall' ? '🍀 ရုတ်တရက် / အစုလိုက် ပြတင်း' : '📈 တက် လမ်း ပြတင်း', " — ", PLANET_MY[w.lord] || w.lord, " အန္တရ (", PLANET_MY[w.mLord] || w.mLord, " မဟာဒဿာ အတွင်း) · ", w.start, " → ", w.end))), lifeOverview.ch22Anchor && lifeOverview.ch22Anchor.age && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-1 border-t pt-1.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-[10px] font-bold text-emerald-800"
+  }, "ကျမ်းအတိုင်း အထားအသို အချိန်"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-slate-600 leading-relaxed"
+  }, "🕰️ ဒီ အထားအသို က အသက် ", lifeOverview.ch22Anchor.age, " မှာ အကျိုးပေး နိုင်တယ် — ဒဿာ ပြတင်း တွေ နဲ့ တွဲ ဖတ် ရမယ်။")), /*#__PURE__*/React.createElement("div", {
     className: "border-t pt-1.5"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-slate-500 leading-relaxed"
